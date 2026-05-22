@@ -1,0 +1,288 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Customer Dashboard | Stackly E-commerce</title>
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800;900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+    <style>
+        body {
+            font-family: 'Inter', sans-serif;
+            background-color: #fdf2f8; /* very light slate */
+        }
+        /* Custom scrollbar */
+        ::-webkit-scrollbar { width: 6px; }
+        ::-webkit-scrollbar-track { background: #f1f5f9; }
+        ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 10px; }
+        .sidebar {
+            width: 260px;
+            background: #ffffff;
+            border-right: 1px solid #e2e8f0;
+            height: 100vh;
+            position: fixed;
+            display: flex;
+            flex-direction: column;
+        }
+        .main-content {
+            margin-left: 260px;
+            min-height: 100vh;
+        }
+        .topbar {
+            height: 70px;
+            background: #ffffff;
+            border-bottom: 1px solid #e2e8f0;
+            display: flex;
+            align-items: center;
+            justify-content: space-between;
+            padding: 0 32px;
+            position: sticky;
+            top: 0;
+            z-index: 10;
+        }
+        .nav-item {
+            display: flex;
+            align-items: center;
+            gap: 12px;
+            padding: 12px 24px;
+            color: #64748b;
+            font-weight: 600;
+            font-size: 14px;
+            cursor: pointer;
+            transition: all 0.2s;
+            border-left: 3px solid transparent;
+        }
+        .nav-item:hover {
+            color: #1e293b;
+            background-color: #fdf2f8;
+        }
+        .nav-item.active {
+            color: #2563eb;
+            background-color: #eff6ff;
+            border-left-color: #2563eb;
+            border-radius: 0 20px 20px 0;
+            margin-right: 16px;
+        }
+        .nav-item i { width: 20px; text-align: center; }
+        .metric-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+        .panel-card {
+            background: #ffffff;
+            border-radius: 16px;
+            padding: 24px;
+            box-shadow: 0 4px 6px -1px rgba(0, 0, 0, 0.05), 0 2px 4px -1px rgba(0, 0, 0, 0.03);
+            border: 1px solid #e2e8f0;
+        }
+        
+        .timeline-date {
+            width: 48px;
+            text-align: center;
+            border-right: 2px solid #e2e8f0;
+            padding-right: 16px;
+            margin-right: 16px;
+        }
+        @media (max-width: 768px) {
+            .sidebar {
+                transform: translateX(-100%);
+                position: fixed;
+                z-index: 50;
+                transition: transform 0.3s ease-in-out;
+                height: 100vh;
+                width: 260px;
+                border-right: 1px solid #e2e8f0;
+                border-bottom: none;
+            }
+            .sidebar.mobile-open {
+                transform: translateX(0);
+                box-shadow: 4px 0 24px rgba(0,0,0,0.1);
+            }
+            .main-content { margin-left: 0; min-height: auto; }
+            .topbar { padding: 10px 16px; flex-wrap: wrap; height: auto; gap: 10px; border-bottom: 1px solid #e2e8f0; }
+            .topbar-search { width: 100% !important; order: 3; margin-top: 5px; }
+            .topbar-actions { margin-left: auto; }
+            .sidebar .overflow-y-auto { max-height: calc(100vh - 180px); }
+            .sidebar .mt-auto { margin-top: auto; }
+        }
+    </style>
+</head>
+<body class="bg-pink-50">
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="p-6 pb-2">
+            <div class="flex items-center gap-3 mb-1">
+                <img src="logo-stackly.png" alt="Stackly" class="h-8 object-contain" onerror="this.src='https://placehold.co/150x40/ffffff/6366f1?text=STACKLY'">
+            </div>
+            <p class="text-[11px] font-bold text-blue-600 tracking-wider uppercase ml-1">Customer Portal</p>
+        </div>
+        
+        <div class="flex-1 mt-6 space-y-2 overflow-y-auto pr-4">
+            <a href="user-dashboard.html" class="nav-item ">
+                <i class="fas fa-home text-blue-500"></i>
+                <span>Account Home</span>
+            </a>
+            <a href="user-orders.html" class="nav-item ">
+                <i class="fas fa-box-open text-emerald-500"></i>
+                <span>My Orders</span>
+            </a>
+            <a href="user-wishlist.html" class="nav-item ">
+                <i class="fas fa-heart text-rose-500"></i>
+                <span>Wishlist</span>
+            </a>
+            <a href="user-rewards.html" class="nav-item ">
+                <i class="fas fa-star text-amber-500"></i>
+                <span>Reward Points</span>
+            </a>
+            <a href="user-payments.html" class="nav-item ">
+                <i class="fas fa-credit-card text-purple-500"></i>
+                <span>Payment Methods</span>
+            </a>
+            <a href="user-settings.html" class="nav-item active">
+                <i class="fas fa-user-cog text-slate-500"></i>
+                <span>Settings & Privacy</span>
+            </a>
+        </div>
+
+        <div class="mt-auto border-t border-slate-200">
+            <a href="index.html" class="flex items-center gap-3 p-6 text-rose-500 font-bold hover:bg-rose-50 transition-colors">
+                <i class="fas fa-sign-out-alt"></i>
+                <span>Logout</span>
+            </a>
+        </div>
+    </aside>
+
+    <!-- Mobile Overlay -->
+    <div id="mobileOverlay" class="fixed inset-0 bg-slate-900/50 z-40 hidden md:hidden transition-opacity"></div>
+
+    <!-- Main Content -->
+    <main class="main-content">
+        <!-- Topbar -->
+        <header class="topbar">
+            <button id="mobileMenuBtn" class="md:hidden text-slate-500 hover:text-blue-600 transition-colors mr-2 focus:outline-none">
+                <i class="fas fa-bars text-xl"></i>
+            </button>
+
+            <div class="topbar-search flex items-center bg-slate-100 px-4 py-2 rounded-full w-96 border border-slate-200 focus-within:border-blue-400 focus-within:ring-2 focus-within:ring-blue-100 transition-all">
+                <i class="fas fa-search text-slate-400 mr-2"></i>
+                <input type="text" placeholder="Search orders, tracking, support..." class="bg-transparent border-none outline-none text-sm w-full text-slate-700 placeholder-slate-400">
+            </div>
+            
+            <div class="topbar-actions flex items-center gap-4 md:gap-6">
+                <div class="flex items-center gap-4 text-slate-400">
+                    <button onclick="window.location.href='404.html'" class="hover:text-blue-500 transition-colors"><i class="fas fa-home text-lg"></i></button>
+                    <button onclick="window.location.href='404.html'" class="relative hover:text-blue-500 transition-colors">
+                        <i class="fas fa-bell text-lg"></i>
+                        <span class="absolute -top-1 -right-1 w-2.5 h-2.5 bg-amber-500 rounded-full border-2 border-white"></span>
+                    </button>
+                </div>
+                <div class="flex items-center gap-3 border-l border-slate-200 pl-6 cursor-pointer">
+                    <div class="text-right">
+                        <p class="text-sm font-bold text-slate-800">John Customer</p>
+                        <p class="text-[11px] text-slate-500">john.doe@example.com</p>
+                    </div>
+                    <div class="w-10 h-10 rounded-full bg-slate-200 flex items-center justify-center text-slate-600 border border-slate-300">
+                        <i class="fas fa-user"></i>
+                    </div>
+                </div>
+            </div>
+        </header>
+
+        <!-- Dashboard Content -->
+        <div class="p-8 max-w-7xl mx-auto">
+
+            <div class="flex items-center gap-3 mb-2">
+                <i class="fas fa-user-cog text-2xl text-slate-800"></i>
+                <h1 class="text-3xl font-black text-slate-900 tracking-tight">Settings & Privacy</h1>
+            </div>
+            <p class="text-sm text-slate-500 mb-8">Update your personal details, secure your account, and manage your data.</p>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-6">
+                <!-- Profile Settings -->
+                <div class="panel-card">
+                    <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Personal Information</h3>
+                    <div class="space-y-4">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Full Name</label>
+                            <input type="text" value="John Customer" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-blue-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Email Address</label>
+                            <input type="email" value="john.doe@example.com" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-blue-500 transition-colors">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-500 uppercase mb-1">Phone Number</label>
+                            <input type="tel" value="+1 (555) 000-0000" class="w-full text-sm border border-slate-200 rounded-lg px-3 py-2 text-slate-800 focus:outline-none focus:border-blue-500 transition-colors">
+                        </div>
+                        <button class="w-full bg-slate-900 text-white font-bold text-sm py-2.5 rounded-lg hover:bg-slate-800 transition-colors mt-2">Update Profile</button>
+                    </div>
+                </div>
+
+                <!-- Security & Privacy -->
+                <div class="panel-card">
+                    <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4">Security</h3>
+                    <div class="space-y-4">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Two-Factor Authentication</h4>
+                                <p class="text-xs text-slate-500">Adds an extra layer of security</p>
+                            </div>
+                            <button class="border border-slate-200 text-slate-600 text-[11px] font-bold px-3 py-1.5 rounded-lg hover:bg-slate-50">Enable</button>
+                        </div>
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Password</h4>
+                                <p class="text-xs text-slate-500">Last changed 3 months ago</p>
+                            </div>
+                            <button class="border border-slate-200 text-slate-600 text-[11px] font-bold px-3 py-1.5 rounded-lg hover:bg-slate-50">Change</button>
+                        </div>
+                    </div>
+
+                    <h3 class="font-bold text-slate-800 border-b border-slate-100 pb-3 mb-4 mt-6">Privacy</h3>
+                    <div class="space-y-3">
+                        <div class="flex items-center justify-between">
+                            <div>
+                                <h4 class="font-bold text-sm text-slate-800">Data Sharing</h4>
+                                <p class="text-[11px] text-slate-500">Share analytics with partners</p>
+                            </div>
+                            <div class="w-10 h-5 bg-blue-500 rounded-full relative cursor-pointer hover:bg-blue-600 transition-colors">
+                                <div class="w-4 h-4 bg-white rounded-full absolute top-0.5 right-0.5 shadow"></div>
+                            </div>
+                        </div>
+                        <div class="flex items-center justify-between pt-2">
+                            <span class="text-[11px] font-bold text-rose-500 cursor-pointer hover:underline">Delete Account</span>
+                        </div>
+                    </div>
+                </div>
+            </div>
+    
+        </div>
+    </main>
+
+    <script>
+        document.addEventListener('DOMContentLoaded', () => {
+            const mobileMenuBtn = document.getElementById('mobileMenuBtn');
+            const sidebar = document.querySelector('.sidebar');
+            const overlay = document.getElementById('mobileOverlay');
+
+            function toggleMenu() {
+                sidebar.classList.toggle('mobile-open');
+                if (sidebar.classList.contains('mobile-open')) {
+                    overlay.classList.remove('hidden');
+                } else {
+                    overlay.classList.add('hidden');
+                }
+            }
+
+            if (mobileMenuBtn) mobileMenuBtn.addEventListener('click', toggleMenu);
+            if (overlay) overlay.addEventListener('click', toggleMenu);
+        });
+    </script>
+</body>
+</html>
+

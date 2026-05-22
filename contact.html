@@ -1,0 +1,205 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Contact Us | Stackly Global Hub</title>
+    <link rel="stylesheet" href="style.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+    <script src="https://cdn.tailwindcss.com"></script>
+</head>
+<body class="bg-pink-50 ">
+    <nav>
+        <div class="logo">
+            <a href="index.html">
+                <img src="logo-stackly.png" alt="Stackly Logo" onerror="this.src='https://placehold.co/180x50/6366f1/ffffff?text=STACKLY'">
+            </a>
+        </div>
+        <ul class="nav-links">
+            <li><a href="index.html">Home</a></li>
+            <li><a href="about.html">About</a></li>
+            <li><a href="products.html">Products</a></li>
+            <li><a href="service.html">Service</a></li>
+            <li><a href="contact.html" class="active">Contact</a></li>
+            
+        </ul>
+        <div class="nav-actions">
+            <a href="signin.html" class="nav-signin-btn">Sign In</a>
+            <div class="mobile-toggle">
+                <span></span><span></span><span></span>
+            </div>
+        </div>
+    </nav>
+
+    <main class="pt-32 pb-20">
+        <header class="max-w-7xl mx-auto px-6 mb-16">
+            <h1 class="text-4xl font-black text-slate-900 mb-2">Connect with Stackly</h1>
+            <p class="text-slate-500 text-lg">Our global team is ready to assist you anywhere in the world.</p>
+        </header>
+
+        <section class="max-w-7xl mx-auto px-6 grid grid-cols-1 md:grid-cols-2 gap-16">
+            <!-- Contact Form -->
+            <div class="bg-white p-10 rounded-3xl shadow-lg border border-slate-100">
+                <form class="space-y-6">
+                    <div class="grid grid-cols-2 gap-6">
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Full Name</label>
+                            <input type="text" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="John Doe">
+                        </div>
+                        <div>
+                            <label class="block text-sm font-semibold text-slate-700 mb-2">Email</label>
+                            <input type="email" class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none" placeholder="john@stackly.com">
+                        </div>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Subject</label>
+                        <select class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none">
+                            <option>Product Inquiry</option>
+                            <option>Corporate Partnership</option>
+                            <option>Press & Media</option>
+                            <option>Order Support</option>
+                        </select>
+                    </div>
+                    <div>
+                        <label class="block text-sm font-semibold text-slate-700 mb-2">Message</label>
+                        <textarea class="w-full px-4 py-3 border border-slate-200 rounded-xl focus:ring-2 focus:ring-indigo-500 focus:outline-none h-40" placeholder="How can we help?"></textarea>
+                    </div>
+                    <button onclick="window.location.href='404.html'" type="submit" class="btn btn-primary w-full py-4 rounded-xl text-lg font-bold">Send Message</button>
+                </form>
+            </div>
+
+            <!-- Global Support Hubs (reaching 16 contact details as context) -->
+            <div class="space-y-8">
+                <div class="bg-indigo-600 text-white p-8 rounded-3xl shadow-xl">
+                    <h2 class="text-2xl font-bold mb-4">Main Global Center</h2>
+                    <p class="mb-2"><strong>Salem, India:</strong> 123 Stackly Park, Salem TN. 427-555-0101</p>
+                    <p>Open 24/7 for digital support and premium consultations.</p>
+                </div>
+
+                <div class="grid grid-cols-2 gap-4">
+                    <!-- Showing 16 hub details/frequently asked questions markers -->
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">New York Hub</h4><p class="text-xs text-slate-500">Fast-track delivery</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">London Hub</h4><p class="text-xs text-slate-500">European logistics</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Tokyo Hub</h4><p class="text-xs text-slate-500">Asian tech center</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Berlin Hub</h4><p class="text-xs text-slate-500">Design studio</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Sydney Hub</h4><p class="text-xs text-slate-500">Oceania support</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Paris Hub</h4><p class="text-xs text-slate-500">Fashion PR</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Dubai Hub</h4><p class="text-xs text-slate-500">Luxury curation</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Mumbai Hub</h4><p class="text-xs text-slate-500">Indian logistics</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Singapore Hub</h4><p class="text-xs text-slate-500">FinTech center</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Silicon Valley</h4><p class="text-xs text-slate-500">AI development</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">Cape Town Hub</h4><p class="text-xs text-slate-500">African support</p></div>
+                    <div class="p-4 bg-white border border-slate-200 rounded-xl"><h4 class="font-bold">São Paulo Hub</h4><p class="text-xs text-slate-500">South American ops</p></div>
+                </div>
+            </div>
+        </section>
+
+        <section class="max-w-7xl mx-auto px-6 mt-32">
+            <header class="text-center mb-16">
+                <h2 class="text-4xl font-bold text-slate-900 mb-4">Support Reference Guide</h2>
+                <p class="text-slate-500">Fast answers to our most common inquiries, visualised for your convenience.</p>
+            </header>
+            
+            <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-5 gap-6">
+                <!-- 10 FAQ items with images -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1556742111-a301076d9d18?auto=format&fit=crop&q=60&w=200&fm=webp" alt="Payments" class="w-full h-32 object-contain bg-white rounded-xl mb-4">
+                    <h4 class="font-bold mb-2">Payment Security</h4>
+                    <p class="text-xs text-slate-500">How we protect your financial data with quantum encryption.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1523275335684-37898b6baf30?auto=format&fit=crop&q=60&w=200&fm=webp" alt="Warranty" class="w-full h-32 object-contain bg-white rounded-xl mb-4">
+                    <h4 class="font-bold mb-2">Product Care</h4>
+                    <p class="text-xs text-slate-500">Maintenance guides for your high-end electronics.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1483985988355-763728e1935b?auto=format&fit=crop&q=60&w=200&fm=webp" alt="Styling" class="w-full h-32 object-contain bg-white rounded-xl mb-4">
+                    <h4 class="font-bold mb-2">Style Advice</h4>
+                    <p class="text-xs text-slate-500">Booking a 1-on-1 session with our AI stylists.</p>
+                </div>
+                <!-- Row 2 -->
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1563013544-824ae1b704d3?auto=format&fit=crop&q=60&w=200&fm=webp" alt="Account" class="w-full h-32 object-contain bg-white rounded-xl mb-4">
+                    <h4 class="font-bold mb-2">Account Sync</h4>
+                    <p class="text-xs text-slate-500">Managing your cross-device shopping profile.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1522202176988-66273c2fd55f?auto=format&fit=crop&q=60&w=200&fm=webp" alt="Social" class="w-full h-32 object-contain bg-white rounded-xl mb-4">
+                    <h4 class="font-bold mb-2">Social Hubs</h4>
+                    <p class="text-xs text-slate-500">Connecting with our brand across digital platforms.</p>
+                </div>
+                <div class="bg-white p-6 rounded-2xl shadow-sm border border-slate-100 hover:shadow-md transition-all">
+                    <img src="https://images.unsplash.com/photo-1586528116311-ad8dd3c8310d?auto=format&fit=crop&q=60&w=200&fm=webp" alt="Logistics" class="w-full h-32 object-contain bg-white rounded-xl mb-4">
+                    <h4 class="font-bold mb-2">Hub Locations</h4>
+                    <p class="text-xs text-slate-500">Finding the nearest Stackly fulfillment center.</p>
+                </div>
+            </div>
+        </section>
+
+        <!-- Final Map Section -->
+       
+    </main>
+
+    <footer class="main-footer">
+        <div class="footer-container">
+            <!-- Brand & Info -->
+            <div class="footer-column brand-info">
+                 <div class="footer-logo">
+                     <img src="logo-stackly.png" alt="Stackly Logo" onerror="this.src='https://placehold.co/180x50/6366f1/ffffff?text=STACKLY'">
+                 </div>
+                 <p class="tagline">Pioneering the next frontier of e-commerce excellence from Salem, Tamil Nadu.</p>
+                 <div class="contact-links">
+                     <a href="mailto:contact@stackly.com"><i class="far fa-envelope"></i> contact@stackly.com</a>
+                     <a href="tel:+914270000000"><i class="fas fa-phone-alt"></i> +91 427 000 0000</a>
+                 </div>
+                 <div class="social-icons">
+                     <a href="404.html"><i class="fab fa-linkedin-in"></i></a>
+                     <a href="404.html"><i class="fab fa-twitter"></i></a>
+                     <a href="404.html"><i class="fab fa-youtube"></i></a>
+                     <a href="404.html"><i class="fab fa-instagram"></i></a>
+                     <a href="404.html"><i class="fas fa-rss"></i></a>
+                 </div>
+            </div>
+    
+            <!-- Navigation Links -->
+            <div class="footer-column">
+                <h3>Navigation</h3>
+                <ul>
+                    <li><a href="index.html">Home</a></li>
+                    <li><a href="service.html">Services</a></li>
+                    <li><a href="products.html">Solutions</a></li>
+                    <li><a href="signin.html">Sign In</a></li>
+                </ul>
+            </div>
+    
+            <!-- Research Areas (Mapping to Categories/Departments) -->
+            <div class="footer-column">
+                <h3>Shop Categories</h3>
+                <ul>
+                    <li><a href="products.html">Electronics & Tech</a></li>
+                    <li><a href="products.html">Fashion & Lifestyle</a></li>
+                    <li><a href="products.html">Home & Decor</a></li>
+                    <li><a href="products.html">Health & Wellness</a></li>
+                    <li><a href="products.html">Daily Essentials</a></li>
+                </ul>
+            </div>
+    
+            <!-- Map & Location -->
+            <div class="footer-column map-column">
+                <div class="location-header">
+                    <i class="fas fa-map-marker-alt"></i>
+                    <span>Stackly BioTech HQ — Salem, Tamil Nadu</span>
+                </div>
+               
+                    
+                </div>
+            </div>
+        </div>
+        <div class="footer-copyright">
+            <p>&copy; 2026 Stackly Pvt. Ltd. All Rights Reserved. | Salem, Tamil Nadu, India</p>
+        </div>
+    </footer>
+    <script src="script.js"></script>
+</body>
+</html>
+
